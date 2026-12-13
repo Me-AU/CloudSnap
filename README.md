@@ -1,17 +1,23 @@
 # CloudSnap
 
-CloudSnap is a team photo-gallery project built around separate services for the frontend, controller, storage, accounts, and usage monitoring. This repository brings the components together as Git submodules.
+CloudSnap is a team photo gallery built from five services. I built the [usage monitor](https://github.com/Me-AU/usage-monitoring-microservice) in Node.js and Express. It keeps a daily bandwidth total for each user in MongoDB. The caller decides when to request an email alert.
+
+## What happens when the day changes?
+
+Suppose a user transfers 1,024 bytes and then another 512. The service records **1,536 bytes** for the day. On the first update the next day, a 128-byte transfer starts a fresh total of **128 bytes**. The reset happens on that request, using the server’s local date.
+
+Those three updates send no email. A separate request to `POST /alert/:userId` starts a mail attempt. In an offline test, both a successful handoff and a rejected handoff returned **HTTP 200**. A caller can use that response to acknowledge the request. Delivery needs separate confirmation.
+
+[Reproduce all seven checks offline](https://github.com/Me-AU/usage-monitoring-microservice#verified-behavior) · [Inspect the service revision used here](https://github.com/Me-AU/usage-monitoring-microservice/blob/d7848afa77dd35f9e473ab3b086872813877ba3d/app.js)
+
+## How the team split the work
 
 ![CloudSnap service architecture](images/architecture.jpg)
 
-| Component | Contributor | Repository |
-|---|---|---|
-| Usage monitoring | Syed Ahsan Ullah Tanweer | [Usage monitoring](https://github.com/Me-AU/usage-monitoring-microservice) |
-| Frontend | Hussain Mehdi Kazmi | [Frontend](https://github.com/Mr-H-Mehdi/FrontendMicroServ) |
-| Controller | Shumail Qaiser | [Controller](https://github.com/Shumailseecs21/front-back-service) |
-| Storage management | Nida Naveed | [Storage management](https://github.com/Nida-Naveed/StorageManagementService) |
-| Account management | Navaira Rehman | [Account management](https://github.com/NavairaRehman/UserAccMgmtServ) |
+- [Usage monitoring](https://github.com/Me-AU/usage-monitoring-microservice) — Syed Ahsan Ullah Tanweer
+- [Frontend](https://github.com/Mr-H-Mehdi/FrontendMicroServ) — Hussain Mehdi Kazmi
+- Controller — Shumail Qaiser. The archived service link is unavailable to signed-out visitors.
+- [Storage management](https://github.com/Nida-Naveed/StorageManagementService) — Nida Naveed
+- [Account management](https://github.com/NavairaRehman/UserAccMgmtServ) — Navaira Rehman
 
-I implemented the usage-monitoring service. It records per-user bandwidth in MongoDB and exposes a separate email-alert route. The service acknowledges the alert request when it initiates the mail attempt. Confirm delivery through the mail transport.
-
-The [submodule configuration](.gitmodules) records the linked services and their branches. Service access and configuration are needed to run the team project end to end.
+The [submodule configuration](.gitmodules) lists the component repositories. Running the full gallery requires access to those services and their configuration. For the offline checks, use the current usage-monitoring repository. The gallery’s pinned revision predates the test script.
