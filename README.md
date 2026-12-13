@@ -1,6 +1,6 @@
 # CloudSnap
 
-CloudSnap is a team photo gallery built from five services. I built the [usage monitor](https://github.com/Me-AU/usage-monitoring-microservice) in Node.js and Express. It keeps a daily bandwidth total for each user in MongoDB. The caller decides when to request an email alert.
+I co-designed CloudSnap with a team building a photo gallery across five services. We had to decide where to count bandwidth and who would trigger an alert. I built the [usage monitor](https://github.com/Me-AU/usage-monitoring-microservice) in Node.js and Express. It keeps a daily bandwidth total for each user in MongoDB. The caller decides when to request an email alert.
 
 ## What happens when the day changes?
 
