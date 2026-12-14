@@ -1,8 +1,10 @@
 # CloudSnap
 
-My team built CloudSnap, a photo gallery with five services. I worked on the architecture and the path a photo takes through the gallery, and took responsibility for [bandwidth accounting and alerts](https://github.com/Me-AU/usage-monitoring-microservice). I used Node.js, Express and MongoDB to keep daily usage by user. The caller decides when to request an alert.
+CloudSnap’s alert endpoint can return HTTP 200 even when the mail server rejects a message.
 
-One of the seven offline tests deliberately rejects the email. The API still returns HTTP 200. That matters to anyone building the screen that tells a user whether an alert went out.
+My team designed CloudSnap as five services. I worked on the architecture and integration of the gallery and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks daily bandwidth and handles alerts.
+
+I wrote seven offline checks to test how the service counts transfers, resets daily usage and handles email failures.
 
 ## What happens when the day changes?
 
