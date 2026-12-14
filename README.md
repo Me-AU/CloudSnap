@@ -1,6 +1,8 @@
 # CloudSnap
 
-I co-designed CloudSnap with a team building a photo gallery across five services. We had to decide where to count bandwidth and who would trigger an alert. I built the [usage monitor](https://github.com/Me-AU/usage-monitoring-microservice) in Node.js and Express. It keeps a daily bandwidth total for each user in MongoDB. The caller decides when to request an email alert.
+My team built CloudSnap, a photo gallery with five services. I worked on the architecture and the path a photo takes through the gallery, and took responsibility for [bandwidth accounting and alerts](https://github.com/Me-AU/usage-monitoring-microservice). I used Node.js, Express and MongoDB to keep daily usage by user. The caller decides when to request an alert.
+
+One of the seven offline tests deliberately rejects the email. The API still returns HTTP 200. That matters to anyone building the screen that tells a user whether an alert went out.
 
 ## What happens when the day changes?
 
@@ -11,6 +13,8 @@ Those three updates send no email. A separate request to `POST /alert/:userId` s
 [Reproduce all seven checks offline](https://github.com/Me-AU/usage-monitoring-microservice#verified-behavior) · [Inspect the service revision used here](https://github.com/Me-AU/usage-monitoring-microservice/blob/d7848afa77dd35f9e473ab3b086872813877ba3d/app.js)
 
 ## How the team split the work
+
+The list below identifies each service lead. We worked together on the design and integration of the gallery.
 
 ![CloudSnap service architecture](images/architecture.jpg)
 
