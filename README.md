@@ -1,10 +1,8 @@
 # CloudSnap
 
-CloudSnap’s alert endpoint can return HTTP 200 even when the mail server rejects a message.
+My team and I designed CloudSnap, a photo gallery built from five services. I worked across the gallery’s architecture and integration and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks each user’s daily bandwidth and handles email alerts.
 
-My team designed CloudSnap as five services. I worked on the architecture and integration of the gallery and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks daily bandwidth and handles alerts.
-
-I wrote seven offline checks to test how the service counts transfers, resets daily usage and handles email failures.
+I wrote seven offline checks to see what the gallery could safely tell a user. One finding matters for the interface. The alert endpoint acknowledges a request even if the mail server rejects the message.
 
 ## What happens when the day changes?
 
