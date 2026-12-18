@@ -1,8 +1,8 @@
 # CloudSnap
 
-For a photo gallery, counting today’s traffic and warning a user about it are separate operations. Our team split CloudSnap across five services. I helped design and integrate them and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks bandwidth and requests email alerts.
+CloudSnap is a photo gallery our team built across five services. I co-designed the architecture, helped integrate the services and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks each user’s daily bandwidth and handles email alert requests.
 
-I wrote seven offline checks to see what a caller could infer from each response. They cover the daily reset, invalid transfers and an alert request that succeeds even when the mail transport rejects the message.
+I wrote seven offline checks to see what other services could infer from the API responses. Two very different outcomes looked identical to the caller. A successful email handoff and a rejected one both returned **HTTP 200**. The checks also cover the daily reset and invalid transfers.
 
 ## What happens when the day changes?
 
