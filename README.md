@@ -1,8 +1,8 @@
 # CloudSnap
 
-How much bandwidth has someone used today, and can the gallery tell whether a warning arrived? My team and I designed CloudSnap as a photo gallery spanning five services. I helped design and integrate the services and built the [Node.js and MongoDB component](https://github.com/Me-AU/usage-monitoring-microservice) for daily bandwidth and email alerts.
+For a photo gallery, counting today’s traffic and warning a user about it are separate operations. Our team split CloudSnap across five services. I helped design and integrate them and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks bandwidth and requests email alerts.
 
-I wrote seven offline checks for that service. They show how an alert request can receive a successful response even when the email handoff fails.
+I wrote seven offline checks to see what a caller could infer from each response. They cover the daily reset, invalid transfers and an alert request that succeeds even when the mail transport rejects the message.
 
 ## What happens when the day changes?
 
