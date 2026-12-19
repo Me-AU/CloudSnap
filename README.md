@@ -1,10 +1,8 @@
-# CloudSnap · Designing a photo gallery across five services
+# CloudSnap
 
-<a name="cloudsnap"></a>
+CloudSnap is a photo gallery our team built across five services. I co-designed the architecture, helped integrate the services and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) that tracks each user’s daily bandwidth and handles email alert requests.
 
-Our team split CloudSnap into five services. I co-designed the gallery architecture, helped integrate the services and built the [Node.js and MongoDB service](https://github.com/Me-AU/usage-monitoring-microservice) responsible for daily bandwidth accounting and email alert requests.
-
-I wanted to check when the daily counter resets and what other services can infer from an alert acknowledgment. I wrote seven offline checks covering counter resets, invalid transfers and the handoff to the email service.
+I wrote seven offline checks to see what other services could infer from the API responses. Two very different outcomes looked identical to the caller. A successful email handoff and a rejected one both returned **HTTP 200**. The checks also cover the daily reset and invalid transfers.
 
 ## What happens when the day changes?
 
